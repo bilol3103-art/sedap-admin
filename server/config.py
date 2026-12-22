@@ -25,8 +25,8 @@ def load_config() -> Config:
         db_path = BASE_DIR / db_path
 
     return Config(
-        host=os.environ.get("SEDAP_HOST", "127.0.0.1"),
-        port=int(os.environ.get("SEDAP_PORT", "8080")),
+        host=os.environ.get("SEDAP_HOST", "0.0.0.0"),
+        port=int(os.environ.get("PORT", os.environ.get("SEDAP_PORT", "8080"))),
         db_path=db_path,
         static_dir=BASE_DIR / "src",
         session_ttl_hours=int(os.environ.get("SEDAP_SESSION_TTL_HOURS", "24")),
